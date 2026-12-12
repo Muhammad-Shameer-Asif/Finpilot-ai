@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FinPilot — Autonomous AI Accounting, Tax, Audit & Financial Intelligence
 
 Pakistan-first finance workforce: 1 orchestrator + 6 department agents (50 specialist role labels map onto their tools — not 50 independent LLM agents),
@@ -96,3 +97,7 @@ To run standalone:
 5. Wrap `server/src/actions.ts` in Express / Fastify / Bun.serve with a `POST /actions` endpoint, backed by SQLite via Drizzle (`drizzle/*.sql`). Seed with the sample workspace.
 
 The core logic judges care about is in `server/src/actions.ts` and `server/src/engine/` — deterministic double-entry, ledger, trial balance, bank reconciliation, versioned PK tax rules, forecasting, audit/forensic findings — plain TypeScript + SQLite, no Muse dependency.
+=======
+# Finpilot-ai
+AI finance workforce for Pakistani SMEs: accounting, tax, audit, forensic and compliance agents. The LLM reads and explains, deterministic code calculates, and a human approves.
+>>>>>>> 9315f03585cf219291eff9c873201b14e73879a7
