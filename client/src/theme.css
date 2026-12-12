@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+@theme { --text-xs:12px; --text-xs--line-height:16px; --text-sm:14px; --text-sm--line-height:20px; --text-base:16px; --text-base--line-height:24px; --text-lg:18px; --text-lg--line-height:28px; --text-xl:20px; --text-xl--line-height:28px; --text-2xl:24px; --text-2xl--line-height:32px; --text-3xl:30px; --text-3xl--line-height:36px; }
+/* Professional fintech design system.
+   Navy #14213D · Blue #2563EB · Slate #1E293B · Background #F8FAFC · Sidebar #F1F5F9.
+   Light is the default theme; the toggle switches to a restrained slate dark theme. */
+:root{
+--bg:#0B1220;--surface:#101A2E;--surface2:#16223A;--sidebar:#0D1626;
+--text:#E8EDF5;--dim:#94A3B8;--muted:#64748B;--border:#1F2C47;
+--accent:#2563EB;--on-accent:#fff;--navy:#14213D;
+--success:#4ADE80;--warning:#FBBF24;--error:#F87171;--info:#60A5FA;
+--amber:#FBBF24;--rose:#F87171;--radius:10px;
+--grad-main:#2563EB;--grad-cool:#1E40AF;--grad-mint:#0F766E;
+--shadow:0 1px 2px rgba(2,6,23,.4),0 6px 20px -10px rgba(2,6,23,.5);
+--space-surface:var(--surface);--space-surface-alt:var(--surface2);--space-muted:var(--dim);--space-border:var(--border);--space-accent:var(--accent)}
+.fp-light{
+--bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--sidebar:#F1F5F9;
+--text:#0F172A;--dim:#64748B;--muted:#94A3B8;--border:#E2E8F0;
+--accent:#2563EB;--success:#15803D;--warning:#D97706;--error:#DC2626;--info:#2563EB;
+--amber:#D97706;--rose:#DC2626;
+--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px -12px rgba(15,23,42,.14)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,.font-display{font-family:Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+@layer base{button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.5rem}}
+input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.55rem .75rem;width:100%;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+.card{min-width:0;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card-hover{transition:border-color .15s ease,box-shadow .15s ease}
+.card-hover:hover{border-color:#CBD5E1;box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.14rem .55rem;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--border);background:var(--surface2);color:var(--dim);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;justify-content:center;padding:.55rem 1rem;border-radius:8px;font-weight:600;font-size:14px;transition:background .15s,border-color .15s;cursor:pointer}
+.btn:active{filter:brightness(.97)} .btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:#2563EB;color:#fff;border:1px solid #2563EB;box-shadow:0 1px 2px rgba(37,99,235,.25)}
+.btn-primary:hover:not(:disabled){background:#1D4ED8}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover:not(:disabled){background:var(--surface2)}
+.btn-glass{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.grad-text{color:#2563EB}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim);font-weight:600;padding:.55rem .65rem;border-bottom:1px solid var(--border);white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:var(--surface2)}
+td{padding:.55rem .65rem;border-bottom:1px solid var(--border);vertical-align:top}
+tbody tr{transition:background .12s} tbody tr:hover{background:var(--surface2)}
+.scroll-x{overflow-x:auto}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
+.live-dot{animation:pulse-dot 1.6s infinite}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+.skeleton{border-radius:10px;background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:800px 100%;animation:shimmer 1.4s infinite}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .25s ease both}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast{animation:toast-in .25s ease both}
+@media (prefers-reduced-motion:reduce){.live-dot,.rise,.toast,.skeleton{animation:none}}
+.recharts-wrapper,.recharts-surface{max-width:100%}
